@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arenda Homestay Bukittinggi · Wooden House</title>
+<!-- Contoh desain: jangan diindeks Google sampai disetujui pemilik -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Arenda Homestay Bukittinggi: villa kayu segitiga dan lumbung untuk keluarga, di jalur Bukittinggi–Payakumbuh. Sarapan termasuk. Pesan langsung via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Arenda Homestay Bukittinggi — contoh halaman depan (v2)
+   Gaya editorial + animasi scroll. Contoh desain oleh Creaplin.
+   Nomor WA, harga & foto diatur di CONFIG pada <script> bawah.
+   ========================================================= */
+:root{
+  --kayu:#2A1A12;
+  --kayu-2:#3A2519;
+  --krem:#F6EEE3;
+  --krem-2:#EFE3D2;
+  --tinta:#24170F;
+  --redup:#A8927E;      /* teks pudar */
+  --redup-2:#7A6553;
+  --garis:#E2D3BF;
+  --amber:#E0A04A;
+  --amber-2:#C9822C;
+  --gutter:clamp(16px,2.4vw,30px);
+  --max:1260px;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--krem);color:var(--tinta);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.eyebrow{font-size:12px;color:var(--redup-2);letter-spacing:.02em}
+.soft{color:var(--redup)}
+.ulink{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;font-size:13.5px}
+.ulink:hover{color:var(--amber-2)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;margin:0}
+
+/* ---------- Pita contoh ---------- */
+.demo{background:var(--kayu);color:var(--krem);font-size:12px;text-align:center;padding:7px 16px}
+.demo b{color:var(--amber);font-weight:500}
+
+/* ---------- Header ---------- */
+header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--krem) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:box-shadow .3s ease}
+header.top.scrolled{box-shadow:0 1px 0 var(--garis)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.brand .logo{width:28px;height:28px;flex:none}
+.brand strong{font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:-.01em}
+.brand .where{font-size:12px;color:var(--redup-2);padding-left:10px;border-left:1px solid var(--garis);display:inline-flex;overflow:hidden;height:18px;line-height:18px}
+.brand .where span{display:block;transition:transform .5s var(--ease),opacity .5s ease}
+nav.menu{display:flex;gap:26px;margin:0 auto;font-size:14px}
+nav.menu a{text-decoration:none;position:relative}
+nav.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .35s var(--ease)}
+nav.menu a:hover::after{right:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font:500 14px/1 var(--sans);border-radius:999px;padding:13px 20px;transition:transform .25s ease,background .25s ease,color .25s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-kayu{background:var(--kayu);color:var(--krem)}
+.btn-kayu:hover{background:var(--amber);color:var(--kayu)}
+.btn-krem{background:var(--krem);color:var(--kayu)}
+.btn-krem:hover{background:var(--amber)}
+.btn-garis{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn .arr{display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* ---------- Foto ---------- */
+.ph{position:relative;background:var(--krem-2) center/cover no-repeat;overflow:hidden}
+/* foto muncul dengan "tirai" dari bawah */
+.reveal{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease)}
+.reveal.in{clip-path:inset(0 0 0 0)}
+.reveal::before{content:"";position:absolute;inset:0;background:inherit;background-size:cover;background-position:center;transform:scale(1.18);transition:transform 1.6s var(--ease)}
+.reveal.in::before{transform:scale(1)}
+
+/* ---------- Teks muncul ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* ================= HERO: cerita yang menempel ================= */
+.story{position:relative}
+.story .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:var(--gutter)}
+.story .left{position:sticky;top:64px;height:calc(100vh - 100px);display:flex;flex-direction:column;justify-content:space-between;padding:28px 0 26px}
+.story h1{font-size:clamp(34px,3.6vw,52px);line-height:1.04;letter-spacing:-.03em}
+.story h1 .soft{display:block}
+.story .lead{color:var(--redup-2);max-width:32ch;margin:18px 0 0;font-size:14.5px}
+.counter{display:flex;align-items:flex-end;gap:22px}
+.odo{font-family:var(--serif);font-weight:300;font-size:clamp(130px,13vw,200px);line-height:.8;letter-spacing:-.06em;height:.8em;overflow:hidden;display:inline-block}
+.odo .col{display:flex;flex-direction:column;transition:transform .9s var(--ease)}
+.odo .col span{height:.8em;display:block}
+.step-info{position:relative;min-height:112px;flex:1;max-width:240px}
+.step-info .item{position:absolute;left:0;bottom:6px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .6s var(--ease);pointer-events:none}
+.step-info .item.on{opacity:1;transform:none;pointer-events:auto}
+.step-info h3{font-family:var(--sans);font-weight:500;font-size:15px;letter-spacing:0;margin:0 0 4px}
+.step-info p{margin:0 0 10px;color:var(--redup-2);font-size:13.5px}
+.ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;font-size:11.5px;color:var(--redup)}
+.ticks a{text-decoration:none;border-top:1px solid var(--garis);padding-top:8px;position:relative;transition:color .3s ease}
+.ticks a::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--tinta);transition:width .6s var(--ease)}
+.ticks a.on{color:var(--tinta)}
+.ticks a.on::before{width:100%}
+.ticks b{display:block;font-weight:500}
+.story .right{padding:28px 0 0;display:grid;gap:12px}
+.story .shot{height:calc(100vh - 120px);min-height:460px;border-radius:2px}
+.story .shot .cap-m{display:none}
+
+/* ---------- Bar pemesanan ---------- */
+.book{border-top:1px solid var(--garis);border-bottom:1px solid var(--garis);margin-top:var(--gutter)}
+.book form{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr auto;align-items:stretch}
+.field{padding:18px 20px 18px 0;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.field+.field{padding-left:20px;border-left:1px solid var(--garis)}
+.field label{font-size:12px;color:var(--redup-2)}
+.field input,.field select{font:400 19px/1.25 var(--serif);letter-spacing:-.01em;color:var(--tinta);background:transparent;border:0;padding:0;width:100%;min-width:0;appearance:none;-webkit-appearance:none}
+.field select{cursor:pointer}
+.field input::-webkit-calendar-picker-indicator{opacity:.45;cursor:pointer}
+.guests{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guests output{font:400 19px/1.25 var(--serif)}
+.steps{display:flex;gap:8px}
+.steps button{width:30px;height:30px;border-radius:50%;border:1px solid var(--garis);background:transparent;color:var(--tinta);font-size:16px;line-height:1;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.steps button:hover{border-color:var(--tinta);background:#fff}
+.book .go{display:flex;align-items:center;padding-left:20px;border-left:1px solid var(--garis)}
+.book-note{font-size:12px;color:var(--redup-2);margin:10px 0 0}
+
+/* ================= PERNYATAAN + ANGKA ================= */
+.statement{padding:clamp(90px,12vw,170px) 0 40px}
+.statement .grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:var(--gutter);align-items:start}
+.statement p.big{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,48px);line-height:1.12;letter-spacing:-.025em;margin:0}
+.statement p.big .w{color:var(--redup);transition:color .35s ease}
+.statement p.big .w.lit{color:var(--tinta)}
+.statement p.side{color:var(--redup-2);font-size:14px;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);margin-top:clamp(64px,8vw,110px)}
+.stat{border-top:1px solid var(--garis);padding-top:16px}
+.stat .n{font-family:var(--serif);font-weight:300;font-size:clamp(52px,6vw,88px);line-height:1;letter-spacing:-.05em;display:flex;align-items:flex-end}
+.stat .n small{font-size:.42em;letter-spacing:-.02em;margin-left:8px;padding-bottom:.18em}
+.digit{display:inline-block;height:1em;overflow:hidden;line-height:1}
+.digit .col{display:flex;flex-direction:column;transition:transform 1.6s var(--ease)}
+.digit .col span{height:1em;display:block}
+.stat .l{font-size:13px;color:var(--redup-2);margin-top:10px}
+
+/* ================= KAMAR ================= */
+section.rooms{padding:clamp(80px,10vw,140px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.03em;margin:6px 0 0}
+.sec-head p{color:var(--redup-2);max-width:36ch;margin:0;font-size:14px}
+.rooms .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.room-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--garis)}
+.room{border-bottom:1px solid var(--garis)}
+.room a{display:grid;grid-template-columns:30px minmax(0,1fr) auto 22px;align-items:center;gap:16px;padding:26px 0;text-decoration:none;color:var(--redup);transition:color .35s ease,padding .45s var(--ease)}
+.room .no{font-size:12px;align-self:start;padding-top:14px}
+.room h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1.05}
+.room .desc{font-size:13.5px;margin:6px 0 0;max-width:44ch}
+.room .price{font-family:var(--serif);font-size:20px;text-align:right}
+.room .price small{display:block;font-family:var(--sans);font-size:11.5px}
+.room .arrow{opacity:0;transform:translateX(-6px);transition:.35s var(--ease)}
+.room.on a{color:var(--tinta);padding-left:8px}
+.room.on .desc{color:var(--redup-2)}
+.room.on .arrow{opacity:1;transform:none}
+.room .thumb{display:none}
+.room-photo{position:sticky;top:96px;aspect-ratio:4/5}
+.room-photo .ph{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform 1.2s var(--ease)}
+.room-photo .ph.show{opacity:1;transform:none}
+.with-every{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--gutter);margin-top:72px}
+.with-every h4{font-family:var(--sans);font-weight:500;font-size:15px;margin:0 0 6px}
+.with-every ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gutter)}
+.with-every li{border-top:1px solid var(--garis);padding:13px 0;font-size:14px}
+
+/* ================= GALERI (parallax) ================= */
+.gallery{padding:clamp(40px,6vw,80px) 0 clamp(80px,10vw,140px)}
+.gallery .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:var(--gutter);align-items:start}
+.gallery .title{position:sticky;top:96px}
+.gallery .title h2{font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.03em}
+.gallery .title p{color:var(--redup-2);font-size:14px;max-width:30ch;margin:18px 0 14px}
+.gallery .colA,.gallery .colB{display:grid;gap:var(--gutter)}
+.gallery .colB{margin-top:120px}
+.gallery .ph{border-radius:2px}
+.gallery .tall{aspect-ratio:3/4}
+.gallery .wide{aspect-ratio:1/1}
+.par{will-change:transform}
+
+/* ================= SEHARI DI ARENDA ================= */
+.day{padding:clamp(80px,10vw,140px) 0;border-top:1px solid var(--garis)}
+.day .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,60px);align-items:start}
+.day .title{position:sticky;top:96px}
+.day .title h2{font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.03em}
+.day .title p{color:var(--redup-2);font-size:14px;max-width:30ch;margin:16px 0 0}
+.agenda{list-style:none;margin:0;padding:0}
+.agenda li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--garis);color:var(--redup);transition:color .45s ease}
+.agenda li .t{font-size:12.5px}
+.agenda li .x{font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;line-height:1.15;transition:transform .5s var(--ease)}
+.agenda li .x small{display:block;font-family:var(--sans);font-size:13px;letter-spacing:0;margin-top:4px;color:inherit;opacity:0;max-height:0;transition:opacity .4s ease,max-height .5s var(--ease)}
+.agenda li .p{font-size:12.5px}
+.agenda li.on{color:var(--tinta)}
+.agenda li.on .x{transform:translateX(8px)}
+.agenda li.on .x small{opacity:1;max-height:60px;color:var(--redup-2)}
+
+/* ================= TAMU ================= */
+.guests-sec{padding:clamp(80px,10vw,140px) 0;border-top:1px solid var(--garis)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.quote{margin:0}
+.quote .ph{aspect-ratio:4/5;margin-bottom:18px;border-radius:2px}
+.quote blockquote{margin:0;font-family:var(--serif);font-size:clamp(19px,1.7vw,23px);line-height:1.3;letter-spacing:-.015em}
+.quote figcaption{margin-top:14px;font-size:13px;color:var(--redup-2)}
+.quote figcaption b{display:block;color:var(--tinta);font-weight:500}
+.ph-tag{display:inline-block;font-size:10.5px;letter-spacing:.06em;color:var(--redup-2);border:1px dashed var(--redup);border-radius:4px;padding:4px 8px;margin-top:26px}
+
+/* ================= LOKASI ================= */
+section.loc{padding:clamp(80px,10vw,140px) 0;border-top:1px solid var(--garis)}
+.loc .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,60px)}
+.loc address{font-style:normal;font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);line-height:1.2;letter-spacing:-.02em;margin:16px 0 24px}
+.loc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:14px;border-top:1px solid var(--garis);padding-top:18px}
+.loc dt{color:var(--redup-2)}
+.loc dd{margin:0}
+.loc .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.map{position:relative;min-height:440px;background:var(--krem-2);overflow:hidden;border-radius:2px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.3) saturate(.85)}
+
+/* ================= PENUTUP ================= */
+.closing{position:relative;color:var(--krem);overflow:hidden}
+.closing .bg{position:absolute;inset:-12% 0;background-size:cover;background-position:center}
+.closing::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,16,10,.55),rgba(26,16,10,.86))}
+.closing .wrap{position:relative;z-index:1;padding-top:clamp(90px,12vw,160px);padding-bottom:56px}
+.closing h2{font-size:clamp(38px,5.4vw,76px);line-height:1;letter-spacing:-.04em;margin:8px 0 40px;max-width:16ch}
+.closing h2 .soft{color:rgba(246,238,227,.6)}
+.closing .eyebrow{color:var(--amber)}
+.closing .book{border-color:rgba(246,238,227,.25);margin-top:0}
+.closing .field+.field,.closing .book .go{border-color:rgba(246,238,227,.25)}
+.closing .field label{color:rgba(246,238,227,.65)}
+.closing .field input,.closing .field select,.closing .guests output{color:var(--krem)}
+.closing .field select option{color:var(--tinta)}
+.closing .steps button{border-color:rgba(246,238,227,.35);color:var(--krem)}
+.closing .steps button:hover{background:rgba(246,238,227,.12)}
+.closing .field input::-webkit-calendar-picker-indicator{filter:invert(1)}
+.closing .alt{display:inline-block;margin-top:18px;font-size:13.5px;color:rgba(246,238,227,.8)}
+
+/* ================= FOOTER ================= */
+footer{padding:60px 0 30px}
+footer .grid{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:var(--gutter)}
+footer .name{font-family:var(--serif);font-size:26px;letter-spacing:-.02em;margin:0 0 8px}
+footer p{color:var(--redup-2);margin:0;font-size:14px;max-width:32ch}
+footer h5{font-size:12px;font-weight:400;color:var(--redup-2);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:8px}
+footer ul a{text-decoration:none}
+footer ul a:hover{color:var(--amber-2)}
+.foot-index{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);margin-top:56px;padding-top:16px;border-top:1px solid var(--garis);font-size:14px}
+.foot-index a{text-decoration:none}
+.foot-index a:hover{color:var(--amber-2)}
+.foot-index small{display:block;font-size:11px;color:var(--redup-2)}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:40px;font-size:12px;color:var(--redup-2)}
+
+/* ---------- Bar WA di HP ---------- */
+.wa-bar{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .rv,.reveal,.reveal::before{opacity:1;transform:none;clip-path:none;transition:none}
+  .odo .col,.digit .col,.par{transition:none}
+}
+
+/* ================= RESPONSIF ================= */
+@media (max-width:980px){
+  nav.menu{display:none}
+  .top .wrap{justify-content:space-between}
+  .story .grid{grid-template-columns:1fr}
+  .story .left{position:relative;top:0;height:auto;padding:26px 0 6px}
+  .counter,.ticks{display:none}
+  .story .right{padding-top:14px;gap:22px}
+  .story .shot{height:auto;min-height:0;aspect-ratio:4/5}
+  .story .shot .cap-m{display:flex;align-items:flex-end;gap:12px;position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(180deg,transparent,rgba(26,16,10,.75));color:var(--krem);z-index:1}
+  .cap-m .n{font-family:var(--serif);font-weight:300;font-size:64px;line-height:.8}
+  .cap-m b{display:block;font-weight:500}
+  .cap-m span{font-size:13px;opacity:.85}
+  .book form{grid-template-columns:1fr 1fr}
+  .field{padding-left:0!important;border-left:0!important;border-bottom:1px solid var(--garis)}
+  .field:nth-child(odd){padding-right:14px}
+  .book .go{grid-column:1/-1;border-left:0;padding:16px 0}
+  .book .go .btn{width:100%}
+  .statement .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .rooms .grid{grid-template-columns:1fr}
+  .room-photo{display:none}
+  .room a{grid-template-columns:24px minmax(0,1fr) auto;row-gap:12px;color:var(--tinta)}
+  .room .desc{color:var(--redup-2)}
+  .room .arrow{display:none}
+  .room .thumb{display:block;grid-column:2/-1;aspect-ratio:16/11}
+  .with-every{grid-template-columns:1fr;margin-top:48px}
+  .gallery .grid{grid-template-columns:1fr 1fr}
+  .gallery .title{grid-column:1/-1;position:relative;top:0}
+  .gallery .colB{margin-top:60px}
+  .day .grid{grid-template-columns:1fr}
+  .day .title{position:relative;top:0}
+  .quotes{grid-template-columns:1fr;gap:48px}
+  .loc .grid{grid-template-columns:1fr}
+  .map{min-height:320px}
+  footer .grid{grid-template-columns:1fr 1fr}
+  footer .grid>div:first-child{grid-column:1/-1;margin-bottom:10px}
+  .foot-index{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:14.5px;padding-bottom:76px}
+  .top .wrap{height:56px}
+  .brand .where{display:none}
+  .top .btn{padding:10px 14px;font-size:13px}
+  .top .btn .long{display:none}
+  .story h1{font-size:clamp(32px,9.5vw,42px)}
+  .book form{grid-template-columns:1fr}
+  .field:nth-child(odd){padding-right:0}
+  .stats{grid-template-columns:1fr 1fr;gap:18px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .with-every ul{grid-template-columns:1fr}
+  .gallery .grid{grid-template-columns:1fr}
+  .gallery .colB{margin-top:0}
+  .agenda li{grid-template-columns:64px minmax(0,1fr);gap:14px}
+  .agenda li .p{display:none}
+  .wa-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--krem) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--garis)}
+  .wa-bar .btn{flex:1;padding:14px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Contoh desain dari <b>Creaplin</b> untuk Arenda Homestay · belum dipublikasikan</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Arenda Homestay Bukittinggi, ke atas">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 4 34h32L20 4Z" fill="#2A1A12"/><path d="M20 14 12 30h16L20 14Z" fill="#F6EEE3"/><rect x="17.2" y="23" width="5.6" height="7" rx="1" fill="#E0A04A"/></svg>
+      <strong>Arenda</strong>
+      <span class="where"><span id="secName">Wooden House</span></span>
+    </a>
+    <nav class="menu" aria-label="Menu utama">
+      <a href="#kamar">Villa</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#sehari">Sehari di Arenda</a>
+      <a href="#lokasi">Lokasi</a>
+    </nav>
+    <a class="btn btn-kayu" data-wa href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.13c-.25.69-1.44 1.33-1.98 1.38-.51.05-.99.24-3.33-.69-2.82-1.11-4.6-4-4.74-4.18-.14-.19-1.13-1.5-1.13-2.87 0-1.37.72-2.04.97-2.32.25-.28.55-.35.74-.35l.53.01c.17.01.4-.06.62.48.23.55.79 1.92.86 2.06.07.14.12.3.02.49-.09.19-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.16-.19.69-.81.88-1.09.18-.28.37-.23.62-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.32.07.12.07.67-.18 1.36Z"/></svg>
+      <span>Booking <span class="long">via WhatsApp</span></span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO: cerita yang menempel saat di-scroll ================= -->
+  <section class="story" data-sec="Wooden House">
+    <div class="wrap grid">
+      <div class="left">
+        <div>
+          <h1>Mulai dari teras kayu,<span class="soft">berakhir di lantai atas.</span></h1>
+          <p class="lead">Villa kayu segitiga dan lumbung untuk keluarga di jalur Bukittinggi–Payakumbuh. Sarapan termasuk, booking cukup lewat satu chat WhatsApp.</p>
+        </div>
+        <div>
+          <div class="counter">
+            <div class="odo" aria-hidden="true"><div class="col" id="odoCol"><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
+            <div class="step-info" id="stepInfo">
+              <div class="item on"><h3>Villa segitiga</h3><p>Atap tinggi dan dinding kayu, untuk keluarga sampai 7 orang.</p><a class="ulink" href="#kamar">Lihat villa ↓</a></div>
+              <div class="item"><h3>Di dalam</h3><p>Kasur di bawah, lantai atas favorit anak-anak.</p><a class="ulink" href="#kamar">Lihat kamar ↓</a></div>
+              <div class="item"><h3>Villa lumbung</h3><p>Bentuk rumah lumbung, nyaman untuk 5 orang.</p><a class="ulink" href="#kamar">Lihat villa ↓</a></div>
+              <div class="item"><h3>Malam hari</h3><p>Lampu teras menyala, udara Bukittinggi mulai sejuk.</p><a class="ulink" href="#galeri">Lihat galeri ↓</a></div>
+            </div>
+          </div>
+          <nav class="ticks" aria-label="Bagian cerita">
+            <a href="#s1" class="on"><b>01</b>Segitiga</a>
+            <a href="#s2"><b>02</b>Di dalam</a>
+            <a href="#s3"><b>03</b>Lumbung</a>
+            <a href="#s4"><b>04</b>Malam</a>
+          </nav>
+        </div>
+      </div>
+      <div class="right">
+        <div class="shot ph" id="s1" data-step="0" data-photo="segitiga" role="img" aria-label="Villa segitiga Arenda di siang hari"><div class="cap-m"><span class="n">1</span><div><b>Villa segitiga</b><span>Untuk keluarga sampai 7 orang</span></div></div></div>
+        <div class="shot ph" id="s2" data-step="1" data-photo="interior" role="img" aria-label="Interior kayu villa segitiga"><div class="cap-m"><span class="n">2</span><div><b>Di dalam</b><span>Lantai atas favorit anak-anak</span></div></div></div>
+        <div class="shot ph" id="s3" data-step="2" data-photo="lumbung" role="img" aria-label="Villa lumbung Arenda"><div class="cap-m"><span class="n">3</span><div><b>Villa lumbung</b><span>Nyaman untuk 5 orang</span></div></div></div>
+        <div class="shot ph" id="s4" data-step="3" data-photo="malam" role="img" aria-label="Villa segitiga Arenda di malam hari"><div class="cap-m"><span class="n">4</span><div><b>Malam hari</b><span>Lampu teras menyala</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- Bar pemesanan -->
+    <div class="wrap">
+      <div class="book rv" id="pesan">
+        <form onsubmit="return false">
+          <div class="field">
+            <label for="tipe">Tipe villa</label>
+            <select id="tipe" data-book="tipe">
+              <option value="Big Family (Villa Segitiga)">Big Family</option>
+              <option value="Family (Villa Lumbung)">Family</option>
+              <option value="Belum tahu, mohon saran">Belum tahu</option>
+            </select>
+          </div>
+          <div class="field"><label for="ci">Check-in</label><input type="date" id="ci" data-book="ci"></div>
+          <div class="field"><label for="co">Check-out</label><input type="date" id="co" data-book="co"></div>
+          <div class="field">
+            <label>Tamu</label>
+            <div class="guests"><output data-book="gOut">4 orang</output><div class="steps"><button type="button" data-g="-1" aria-label="Kurangi tamu">−</button><button type="button" data-g="1" aria-label="Tambah tamu">+</button></div></div>
+          </div>
+          <div class="go"><a class="btn btn-kayu" data-book="btn" href="#" target="_blank" rel="noopener">Booking via WhatsApp <span class="arr">→</span></a></div>
+        </form>
+      </div>
+      <p class="book-note">Tipe villa, tanggal, dan jumlah tamu otomatis masuk ke pesan WhatsApp, jadi admin bisa langsung mengecek ketersediaan.</p>
+    </div>
+  </section>
+
+  <!-- ================= PERNYATAAN + ANGKA ================= -->
+  <section class="statement" data-sec="Tentang">
+    <div class="wrap">
+      <div class="grid">
+        <p class="big" id="bigText">Dua villa kayu di jalur Bukittinggi–Payakumbuh. Atap yang tinggi, dinding kayu yang hangat, lantai atas untuk anak-anak, dan sarapan yang sudah siap sebelum Anda berangkat jalan-jalan.</p>
+        <p class="side rv">Arenda dibuat untuk liburan bersama: satu keluarga besar, satu rombongan, satu villa. Pesan cukup lewat WhatsApp, admin membalas langsung.</p>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><div class="n"><span data-roll="7"></span><small>orang</small></div><div class="l">Kapasitas villa Big Family</div></div>
+        <div class="stat rv"><div class="n"><span data-roll="2"></span><small>villa</small></div><div class="l">Tipe: segitiga &amp; lumbung</div></div>
+        <div class="stat rv"><div class="n"><span data-roll="2"></span><small>lantai</small></div><div class="l">Di setiap villa, dengan tangga kayu</div></div>
+        <div class="stat rv"><div class="n"><span data-roll="1"></span><small>chat</small></div><div class="l">WhatsApp untuk booking</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KAMAR ================= -->
+  <section class="rooms" id="kamar" data-sec="Villa">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="eyebrow">Villa &amp; harga</div>
+          <h2>Segitiga atau lumbung, <span class="soft">sarapan selalu termasuk.</span></h2>
+        </div>
+        <p>Arahkan ke villa untuk melihat fotonya. Ketuk untuk booking, pesan WhatsApp otomatis berisi tipe villa.</p>
+      </div>
+      <div class="grid">
+        <ol class="room-list">
+          <li class="room on rv" data-room="big">
+            <a href="#" data-wa data-wa-room="Big Family (Villa Segitiga)" target="_blank" rel="noopener">
+              <span class="no">01</span>
+              <span><h3>Big Family</h3><p class="desc">Villa segitiga · 7 orang · double king bed + queen bed di lantai 2</p></span>
+              <span class="price"><span data-price="bigFamily"></span><small>per malam</small></span>
+              <span class="arrow" aria-hidden="true">→</span>
+              <span class="thumb ph" data-photo="kamarBig"></span>
+            </a>
+          </li>
+          <li class="room rv" data-room="fam">
+            <a href="#" data-wa data-wa-room="Family (Villa Lumbung)" target="_blank" rel="noopener">
+              <span class="no">02</span>
+              <span><h3>Family</h3><p class="desc">Villa lumbung · 5 orang · king bed + queen bed di lantai 2</p></span>
+              <span class="price"><span data-price="family"></span><small>per malam</small></span>
+              <span class="arrow" aria-hidden="true">→</span>
+              <span class="thumb ph" data-photo="kamarFam"></span>
+            </a>
+          </li>
+        </ol>
+        <div class="room-photo rv" aria-hidden="true">
+          <div class="ph show" data-for="big" data-photo="kamarBig"></div>
+          <div class="ph" data-for="fam" data-photo="kamarFam"></div>
+        </div>
+      </div>
+      <div class="with-every rv">
+        <div><h4>Di setiap villa</h4><p class="soft" style="margin:0;font-size:14px">Sudah termasuk dalam harga.</p></div>
+        <ul>
+          <li>Sarapan, air mineral, kopi &amp; teh</li>
+          <li>Water heater, shower, wastafel</li>
+          <li>TV dan kipas angin</li>
+          <li>Teko listrik</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALERI ================= -->
+  <section class="gallery" id="galeri" data-sec="Galeri">
+    <div class="wrap grid">
+      <div class="title rv">
+        <div class="eyebrow">Galeri</div>
+        <h2>Siang di teras, <span class="soft">malam di bawah lampu.</span></h2>
+        <p>Semua foto diambil dari Instagram Arenda dan kiriman tamu.</p>
+        <a class="ulink" href="https://www.instagram.com/arenda_homestay_bukittinggi/" target="_blank" rel="noopener">@arenda_homestay_bukittinggi ↗</a>
+      </div>
+      <div class="colA">
+        <div class="ph tall reveal par" data-speed="-0.06" data-photo="interior" role="img" aria-label="Interior kayu villa segitiga"></div>
+        <div class="ph wide reveal par" data-speed="-0.06" data-photo="langit" role="img" aria-label="Atap villa segitiga di bawah langit biru"></div>
+      </div>
+      <div class="colB">
+        <div class="ph wide reveal par" data-speed="0.05" data-photo="kamarFam" role="img" aria-label="Kamar villa lumbung"></div>
+        <div class="ph tall reveal par" data-speed="0.05" data-photo="malam" role="img" aria-label="Villa segitiga di malam hari"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEHARI DI ARENDA ================= -->
+  <section class="day" id="sehari" data-sec="Sehari di Arenda">
+    <div class="wrap grid">
+      <div class="title rv">
+        <div class="eyebrow">Sehari di Arenda</div>
+        <h2>Hari yang pelan, <span class="soft">di rumah kayu.</span></h2>
+        <p>Gambaran satu hari menginap. Jadwal pastinya bisa ditanyakan ke admin.</p>
+      </div>
+      <ol class="agenda" id="agenda">
+        <li><span class="t">Pagi</span><span class="x">Kabut tipis di jendela kayu<small>Udara Bukittinggi masih sejuk, waktu yang pas untuk duduk di teras.</small></span><span class="p">Teras</span></li>
+        <li><span class="t">Pagi</span><span class="x">Sarapan, kopi &amp; teh<small>Sudah termasuk untuk setiap villa.</small></span><span class="p">Villa</span></li>
+        <li><span class="t">Siang</span><span class="x">Jalan-jalan keliling Bukittinggi<small>Arenda ada di jalur Bukittinggi–Payakumbuh, mudah dijangkau mobil.</small></span><span class="p">Luar</span></li>
+        <li><span class="t">Sore</span><span class="x">Pulang, mandi air hangat<small>Setiap kamar mandi dilengkapi water heater.</small></span><span class="p">Villa</span></li>
+        <li><span class="t">Malam</span><span class="x">Lampu teras menyala<small>Saat paling cantik untuk foto villa segitiga.</small></span><span class="p">Teras</span></li>
+        <li><span class="t">Malam</span><span class="x">Kumpul di lantai atas<small>Anak-anak tidur di atas, orang tua di bawah.</small></span><span class="p">Lantai 2</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= TAMU ================= -->
+  <section class="guests-sec" id="tamu" data-sec="Tamu">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="eyebrow">Tamu kami</div>
+          <h2>Dari Bukittinggi <span class="soft">sampai Malaysia.</span></h2>
+        </div>
+        <p>Keluarga, rombongan, sampai wisatawan Malaysia sudah menginap di Arenda. Foto dari unggahan Arenda sendiri.</p>
+      </div>
+      <div class="quotes">
+        <figure class="quote rv"><div class="ph reveal" data-photo="tamu1" role="img" aria-label="Keluarga wisatawan Malaysia di depan villa segitiga"></div><blockquote>Keluarga dari Malaysia, tiga hari dua malam di villa segitiga.</blockquote><figcaption><b>Wisatawan Malaysia</b>Villa segitiga</figcaption></figure>
+        <figure class="quote rv"><div class="ph reveal" data-photo="tamu2" role="img" aria-label="Keluarga tamu di depan villa"></div><blockquote>Satu villa untuk anak, orang tua, dan kakek-nenek.</blockquote><figcaption><b>Liburan keluarga</b>Villa segitiga</figcaption></figure>
+        <figure class="quote rv"><div class="ph reveal" data-photo="tamu3" role="img" aria-label="Tamu di depan villa lumbung"></div><blockquote>Lumbung untuk berlima, pas untuk perjalanan bareng teman.</blockquote><figcaption><b>Rombongan &amp; teman</b>Villa lumbung</figcaption></figure>
+      </div>
+      <span class="ph-tag rv">TEMPAT ULASAN GOOGLE MAPS ASLI, KALAU ARENDA BERKENAN</span>
+    </div>
+  </section>
+
+  <!-- ================= LOKASI ================= -->
+  <section class="loc" id="lokasi" data-sec="Lokasi">
+    <div class="wrap grid">
+      <div class="rv">
+        <div class="eyebrow">Lokasi</div>
+        <address>Jl. Soekarno Hatta, Manggis, Bukittinggi <span class="soft">(jalur lintas Bukittinggi–Payakumbuh)</span></address>
+        <dl>
+          <dt>WhatsApp</dt><dd><a class="ulink" data-wa href="#" target="_blank" rel="noopener"><span data-wa-display></span></a></dd>
+          <dt>Instagram</dt><dd><a class="ulink" href="https://www.instagram.com/arenda_homestay_bukittinggi/" target="_blank" rel="noopener">@arenda_homestay_bukittinggi</a></dd>
+          <dt>Check-in</dt><dd class="soft">Jam check-in/out menyusul dari Arenda</dd>
+        </dl>
+        <div class="links">
+          <a class="btn btn-kayu" id="mapsBtn" href="#" target="_blank" rel="noopener">Buka di Google Maps <span class="arr">↗</span></a>
+          <a class="btn btn-garis" data-wa href="#" target="_blank" rel="noopener">Tanya rute</a>
+        </div>
+      </div>
+      <div class="map reveal"><iframe id="mapFrame" title="Peta lokasi Arenda Homestay Bukittinggi" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+
+  <!-- ================= PENUTUP + BOOKING ================= -->
+  <section class="closing" data-sec="Booking">
+    <div class="bg par" data-speed="0.12" data-photo-bg="penutup"></div>
+    <div class="wrap">
+      <div class="eyebrow rv">Booking</div>
+      <h2 class="rv">Lampu teras <span class="soft">sudah menyala.</span></h2>
+      <div class="book rv">
+        <form onsubmit="return false">
+          <div class="field">
+            <label for="tipe2">Tipe villa</label>
+            <select id="tipe2" data-book="tipe">
+              <option value="Big Family (Villa Segitiga)">Big Family</option>
+              <option value="Family (Villa Lumbung)">Family</option>
+              <option value="Belum tahu, mohon saran">Belum tahu</option>
+            </select>
+          </div>
+          <div class="field"><label for="ci2">Check-in</label><input type="date" id="ci2" data-book="ci"></div>
+          <div class="field"><label for="co2">Check-out</label><input type="date" id="co2" data-book="co"></div>
+          <div class="field">
+            <label>Tamu</label>
+            <div class="guests"><output data-book="gOut">4 orang</output><div class="steps"><button type="button" data-g="-1" aria-label="Kurangi tamu">−</button><button type="button" data-g="1" aria-label="Tambah tamu">+</button></div></div>
+          </div>
+          <div class="go"><a class="btn btn-krem" data-book="btn" href="#" target="_blank" rel="noopener">Booking <span class="arr">→</span></a></div>
+        </form>
+      </div>
+      <a class="ulink alt" data-wa href="#" target="_blank" rel="noopener">Atau chat langsung: <span data-wa-display></span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="name">Arenda Homestay</p>
+        <p>Wooden house untuk keluarga dan rombongan di Bukittinggi, Sumatera Barat. Sarapan termasuk, booking via WhatsApp.</p>
+      </div>
+      <div><h5>Villa</h5><ul><li><a href="#kamar">Big Family</a></li><li><a href="#kamar">Family</a></li><li><a href="#galeri">Galeri</a></li></ul></div>
+      <div><h5>Ikuti</h5><ul><li><a href="https://www.instagram.com/arenda_homestay_bukittinggi/" target="_blank" rel="noopener">Instagram</a></li><li><a href="#tamu">Cerita tamu</a></li></ul></div>
+      <div><h5>Hubungi</h5><ul><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#lokasi">Jl. Soekarno Hatta, Manggis</a></li></ul></div>
+    </div>
+    <div class="foot-index">
+      <a href="#s1"><small>01</small>Villa segitiga</a>
+      <a href="#s2"><small>02</small>Di dalam</a>
+      <a href="#s3"><small>03</small>Villa lumbung</a>
+      <a href="#s4"><small>04</small>Malam hari</a>
+    </div>
+    <div class="copy">
+      <span>© <span id="yr"></span> Arenda Homestay Bukittinggi</span>
+      <span>Contoh desain oleh <a href="https://creaplinverse.github.io" target="_blank" rel="noopener">Creaplin</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-bar"><a class="btn btn-kayu" data-wa href="#" target="_blank" rel="noopener">Booking via WhatsApp</a></div>
+
+<script>
+/* =========================================================
+   CONFIG — ubah di sini saja
+   ========================================================= */
+const CONFIG = {
+  // Nomor dari bio Instagram Arenda (wa.me/+6285263821373).
+  WA_NUMBER: "6285263821373",
+  WA_DISPLAY: "0852-6382-1373",
+  WA_GREETING: "Halo Arenda Homestay, saya ingin booking villa.",
+  // Harga per malam, dari daftar harga yang dikirim Arenda (2/12/2026).
+  PRICES: { bigFamily: "Rp700.000", family: "Rp500.000" },
+  MAPS_QUERY: "Arenda Homestay Bukittinggi, Jl. Soekarno Hatta Manggis, Bukittinggi",
+  // FOTO dari Instagram @arenda_homestay_bukittinggi & daftar harga Arenda.
+  PHOTOS: {
+    segitiga: "foto/tamu-keluarga.jpg",
+    interior: "foto/interior-segitiga.jpg",
+    lumbung: "foto/villa-lumbung.jpg",
+    malam: "foto/villa-malam.jpg",
+    langit: "foto/langit-segitiga.jpg",
+    kamarBig: "foto/kamar-big-family.jpg",
+    kamarFam: "foto/kamar-family.jpg",
+    tamu1: "foto/tamu-malaysia.jpg",
+    tamu2: "foto/tamu-keluarga.jpg",
+    tamu3: "foto/villa-lumbung.jpg",
+    penutup: "foto/villa-malam.jpg"
+  }
+};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- Foto & harga ---------- */
+$$("[data-photo]").forEach(el => { const s = CONFIG.PHOTOS[el.dataset.photo]; if (s) el.style.backgroundImage = `url("${s}")`; });
+$$("[data-photo-bg]").forEach(el => el.style.backgroundImage = `url("${CONFIG.PHOTOS[el.dataset.photoBg]}")`);
+$$("[data-price]").forEach(el => el.textContent = CONFIG.PRICES[el.dataset.price]);
+$$("[data-wa-display]").forEach(s => s.textContent = CONFIG.WA_DISPLAY);
+
+/* ---------- Booking & WhatsApp (dua form tersinkron) ---------- */
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : "-";
+const today = new Date(), d1 = new Date(today), d2 = new Date(today);
+d1.setDate(today.getDate()+1); d2.setDate(today.getDate()+2);
+const state = { tipe: "Big Family (Villa Segitiga)", ci: iso(d1), co: iso(d2), guests: 4 };
+function waLink(room){
+  const lines = [CONFIG.WA_GREETING, "", "Tipe villa: " + (room || state.tipe),
+    "Check-in: " + fmt(state.ci), "Check-out: " + fmt(state.co), "Jumlah tamu: " + state.guests + " orang", "", "Apakah masih tersedia? Terima kasih."];
+  return "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+}
+function sync(){
+  $$('[data-book="tipe"]').forEach(s => s.value = state.tipe);
+  $$('[data-book="ci"]').forEach(i => { i.min = iso(today); i.value = state.ci; });
+  $$('[data-book="co"]').forEach(i => { const n = new Date(state.ci + "T00:00:00"); n.setDate(n.getDate()+1); i.min = iso(n); i.value = state.co; });
+  $$('[data-book="gOut"]').forEach(o => o.textContent = state.guests + " orang");
+  $$('[data-book="btn"]').forEach(a => a.href = waLink());
+  $$("[data-wa]").forEach(a => a.href = waLink(a.dataset.waRoom));
+}
+$$('[data-book="tipe"]').forEach(s => s.addEventListener("change", () => { state.tipe = s.value; sync(); }));
+$$('[data-book="ci"]').forEach(i => i.addEventListener("change", () => {
+  state.ci = i.value; if (state.co <= state.ci){ const n = new Date(state.ci + "T00:00:00"); n.setDate(n.getDate()+1); state.co = iso(n); } sync();
+}));
+$$('[data-book="co"]').forEach(i => i.addEventListener("change", () => { state.co = i.value; sync(); }));
+$$("[data-g]").forEach(b => b.addEventListener("click", () => { state.guests = Math.max(1, Math.min(14, state.guests + +b.dataset.g)); sync(); }));
+sync();
+
+/* ---------- Peta ---------- */
+const q = encodeURIComponent(CONFIG.MAPS_QUERY);
+$("#mapFrame").src = "https://maps.google.com/maps?q=" + q + "&z=15&output=embed";
+$("#mapsBtn").href = "https://www.google.com/maps/search/?api=1&query=" + q;
+$("#yr").textContent = new Date().getFullYear();
+
+/* =========================================================
+   ANIMASI
+   ========================================================= */
+
+/* 1. Muncul bertahap (teks) & tirai foto */
+$$(".rv").forEach(el => {
+  const sib = [...el.parentElement.children].filter(c => c.classList.contains("rv"));
+  const i = sib.indexOf(el); if (i > 0) el.style.setProperty("--d", Math.min(i, 4) * .12 + "s");
+});
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  $$("[data-roll]", e.target).forEach(roll);
+  io.unobserve(e.target);
+}), { threshold: .15 });
+$$(".rv").forEach(el => io.observe(el));
+/* foto bertirai: dibuka berdasarkan posisi (clip-path menyembunyikannya dari IntersectionObserver) */
+const reveals = $$(".reveal");
+
+/* 2. Angka berputar seperti odometer */
+function roll(el){
+  if (el.dataset.done) return; el.dataset.done = 1;
+  const target = el.dataset.roll;
+  el.innerHTML = [...target].map(ch => {
+    const n = +ch, laps = 10 + n;          // berputar satu putaran penuh dulu
+    const nums = Array.from({length: laps + 1}, (_, k) => `<span>${k % 10}</span>`).join("");
+    return `<span class="digit"><span class="col" data-to="${laps}">${nums}</span></span>`;
+  }).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => $$(".col", el).forEach(c => {
+    c.style.transform = `translateY(-${reduce ? c.dataset.to : c.dataset.to}em)`;
+  })));
+}
+
+/* 3. Hero menempel: angka besar, keterangan, dan indeks ikut foto */
+const shots = $$(".story .shot"), items = $$("#stepInfo .item"), ticks = $$(".ticks a"), odo = $("#odoCol");
+let step = -1;
+function setStep(i){
+  if (i === step) return; step = i;
+  odo.style.transform = `translateY(-${i * .8}em)`;
+  items.forEach((it, k) => it.classList.toggle("on", k === i));
+  ticks.forEach((t, k) => t.classList.toggle("on", k === i));
+}
+setStep(0);
+
+/* 4. Kalimat besar: kata menggelap mengikuti scroll */
+const big = $("#bigText");
+big.innerHTML = big.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
+const words = $$(".w", big);
+
+/* 5. Daftar kamar: foto ikut baris yang disorot */
+const rooms = $$(".room"), roomPh = $$(".room-photo .ph");
+rooms.forEach(r => {
+  const on = () => { rooms.forEach(x => x.classList.toggle("on", x === r)); roomPh.forEach(p => p.classList.toggle("show", p.dataset.for === r.dataset.room)); };
+  r.addEventListener("mouseenter", on); r.addEventListener("focusin", on);
+});
+
+/* 6. Agenda: baris menyala bergantian */
+const agenda = $$("#agenda li");
+
+/* 7. Parallax foto */
+const pars = $$(".par");
+
+/* Header: nama bagian berganti */
+const header = $("header.top"), secName = $("#secName");
+const so = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || secName.textContent === e.target.dataset.sec) return;
+  secName.style.transform = "translateY(-100%)"; secName.style.opacity = 0;
+  setTimeout(() => { secName.textContent = e.target.dataset.sec; secName.style.transition = "none"; secName.style.transform = "translateY(100%)";
+    requestAnimationFrame(() => { secName.style.transition = ""; secName.style.transform = ""; secName.style.opacity = 1; }); }, 250);
+}), { rootMargin: "-45% 0px -50% 0px" });
+$$("[data-sec]").forEach(s => so.observe(s));
+
+/* Satu loop scroll untuk semua efek yang bergantung posisi */
+let ticking = false;
+function onScroll(){
+  ticking = false;
+  const vh = innerHeight, mid = vh / 2;
+  header.classList.toggle("scrolled", scrollY > 20);
+  reveals.forEach(el => { if (!el.classList.contains("in") && el.getBoundingClientRect().top < vh * .9) el.classList.add("in"); });
+
+  // hero: foto yang paling dekat tengah layar
+  let best = 0, bd = Infinity;
+  shots.forEach((s, i) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd){ bd = d; best = i; } });
+  setStep(best);
+
+  // kalimat besar
+  const br = big.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (vh * .85 - br.top) / (br.height + vh * .35)));
+  const lit = Math.round(p * words.length);
+  words.forEach((w, i) => w.classList.toggle("lit", i < lit));
+
+  // agenda
+  let ai = -1, ad = Infinity;
+  agenda.forEach((li, i) => { const r = li.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < ad){ ad = d; ai = i; } });
+  agenda.forEach((li, i) => li.classList.toggle("on", i === ai && ad < vh * .45));
+
+  // parallax
+  if (!reduce) pars.forEach(el => {
+    const r = el.getBoundingClientRect(); const off = (r.top + r.height / 2 - mid) * (+el.dataset.speed || 0);
+    el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)`;
+  });
+}
+addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener("resize", onScroll);
+onScroll();
+
+/* Klik indeks hero: gulir ke foto yang sesuai */
+ticks.forEach((t, i) => t.addEventListener("click", e => { e.preventDefault(); shots[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); }));
+</script>
+</body>
+</html>

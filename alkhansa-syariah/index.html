@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Al-Khansa Syariah Bukittinggi · Stay Nyaman, Hati Tenang</title>
+<!-- Contoh desain: jangan diindeks Google sampai disetujui pemilik -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Villa Al-Khansa Syariah Bukittinggi: satu villa utuh dengan 4 kamar tidur dan 4 kamar mandi dalam, muat hingga 15 orang. Dekat Balai Kota dan RSUD. Reservasi langsung via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Villa Al-Khansa Syariah Bukittinggi — contoh halaman depan
+   Gaya editorial tenang (krem + cokelat + oranye brand).
+   Contoh desain oleh Creaplin. Nomor WA & teks di CONFIG (script bawah).
+   ========================================================= */
+:root{
+  --krem:#F3EDE3; --kertas:#FAF6EF; --tinta:#2A1C13; --tinta-2:#4A382B;
+  --redup:#8C7867; --garis:#E3D7C6; --oranye:#DE7420; --oranye-2:#B95C12;
+  --gelap:#2A1C13; --gelap-2:#3A2A1E; --gelap-garis:#4C3A2C;
+  --serif:"Newsreader", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--krem);color:var(--tinta);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.kecil{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--redup);font-weight:500}
+.serif{font-family:var(--serif);font-weight:300}
+em,.it{font-family:var(--serif);font-style:italic;font-weight:300}
+
+/* ---------- Pita contoh ---------- */
+.demo{background:var(--oranye);color:#fff;font-size:12px;text-align:center;padding:6px 16px}
+.demo b{font-weight:600}
+
+/* ---------- Pita berjalan ---------- */
+.marq{background:var(--gelap);color:#E9DCCB;overflow:hidden;white-space:nowrap;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:8px 0}
+.marq .jalan{display:inline-flex;gap:44px;animation:jalan 38s linear infinite;padding-left:44px}
+.marq span::after{content:"◆";color:var(--oranye);margin-left:44px;font-size:8px;vertical-align:2px}
+@keyframes jalan{to{transform:translateX(-50%)}}
+
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(243,237,227,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.garis{border-color:var(--garis)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.merek{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:-.01em}
+.merek i{color:var(--oranye);font-style:normal}
+.nav{display:flex;gap:30px;font-size:13px;color:var(--tinta-2)}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--tinta);transition:width .3s}
+.nav a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:4px;font-size:13px;font-weight:500;transition:background .25s,color .25s,transform .25s}
+.btn .panah{transition:transform .25s}
+.btn:hover .panah{transform:translateX(4px)}
+.btn-gelap{background:var(--gelap);color:var(--kertas)}
+.btn-gelap:hover{background:var(--oranye-2)}
+.btn-garis{border:1px solid var(--garis);color:var(--tinta)}
+.btn-garis:hover{border-color:var(--tinta)}
+.btn-oranye{background:var(--oranye);color:#fff}
+.btn-oranye:hover{background:var(--oranye-2)}
+
+/* ---------- Hero ---------- */
+.hero{padding:76px 0 40px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--redup);margin-bottom:22px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:#5E9B5A;box-shadow:0 0 0 0 rgba(94,155,90,.5);animation:denyut 2s infinite}
+@keyframes denyut{70%{box-shadow:0 0 0 8px rgba(94,155,90,0)}100%{box-shadow:0 0 0 0 rgba(94,155,90,0)}}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,6vw,76px);line-height:1.06;letter-spacing:-.02em;max-width:19ch}
+.hero h1 .h{opacity:.12;transition:opacity .5s}
+.hero h1 .h.on{opacity:1}
+.hero-isi{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;margin-top:64px;align-items:start}
+.hero-foto{overflow:hidden;border-radius:3px;aspect-ratio:4/3.3}
+.hero-foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.hero-foto.in img{transform:scale(1)}
+.hero-teks .lead{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.3vw,28px);line-height:1.3;letter-spacing:-.01em}
+.hero-teks p.sub{color:var(--tinta-2);margin-top:22px;max-width:46ch;font-size:14px}
+.hero-teks .aksi{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-teks .catat{font-size:11.5px;color:var(--redup);margin-top:18px}
+
+/* ---------- Angka ---------- */
+.angka{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--garis);padding-top:34px}
+.angka div{text-align:center}
+.angka b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(36px,4vw,52px);line-height:1;letter-spacing:-.02em}
+.angka span{font-size:12px;color:var(--redup)}
+
+/* ---------- Bagian umum ---------- */
+.bagian{padding:110px 0}
+.kepala .kecil{margin-bottom:16px;display:block}
+.kepala h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.8vw,48px);line-height:1.1;letter-spacing:-.02em;max-width:22ch}
+.kepala p{color:var(--tinta-2);font-size:14px;margin-top:14px;max-width:60ch}
+
+/* ---------- Ruang (kartu) ---------- */
+.kartu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+.kartu .bingkai{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:4/5;background:var(--garis)}
+.kartu img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.kartu:hover img{transform:scale(1.06)}
+.chip-kumpul{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.chip{background:rgba(250,246,239,.92);color:var(--tinta);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:2px;font-weight:600}
+.chip.oren{background:var(--gelap);color:#F6E7D3}
+.kartu h3{font-family:var(--serif);font-weight:400;font-size:21px;margin-top:14px}
+.kartu .meta{font-size:11.5px;color:var(--redup);margin-top:2px}
+.kartu .it{font-size:14.5px;color:var(--tinta-2);margin-top:8px;display:block}
+.ajak{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:46px;padding-top:26px;border-top:1px solid var(--garis);flex-wrap:wrap}
+.ajak .it{font-size:17px;color:var(--tinta-2)}
+
+/* ---------- Kenapa ---------- */
+.kenapa{background:var(--kertas)}
+.tiga{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--garis)}
+.tiga > div{padding:26px 28px 0 0}
+.tiga > div + div{padding-left:28px;border-left:1px solid var(--garis)}
+.tiga .no{font-size:11px;color:var(--redup)}
+.tiga h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:10px 0 8px}
+.tiga p{font-size:13.5px;color:var(--tinta-2)}
+
+/* ---------- Langkah ---------- */
+.tab{display:inline-flex;gap:4px;margin-top:28px;padding:4px;border:1px solid var(--garis);border-radius:5px}
+.tab button{padding:8px 14px;font-size:12.5px;border-radius:3px;color:var(--redup);transition:background .25s,color .25s}
+.tab button.aktif{background:var(--gelap);color:var(--kertas)}
+.langkah{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.langkah li{list-style:none;border-top:1px solid var(--tinta);padding-top:16px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.langkah.tampil li{opacity:1;transform:none}
+.langkah li:nth-child(2){transition-delay:.08s}.langkah li:nth-child(3){transition-delay:.16s}.langkah li:nth-child(4){transition-delay:.24s}
+.langkah .no{font-size:11px;color:var(--redup)}
+.langkah h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:8px 0 6px}
+.langkah p{font-size:13px;color:var(--tinta-2)}
+
+/* ---------- Tamu ---------- */
+.tamu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.tamu{border:1px solid var(--garis);border-radius:4px;padding:26px;background:var(--kertas);display:flex;flex-direction:column;gap:14px;transition:transform .35s,box-shadow .35s}
+.tamu:hover{transform:translateY(-4px);box-shadow:0 18px 40px -28px rgba(42,28,19,.45)}
+.tamu .tgl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--oranye-2);font-weight:600}
+.tamu q{font-family:var(--serif);font-weight:300;font-size:21px;line-height:1.3;quotes:none}
+.tamu span{font-size:12px;color:var(--redup);margin-top:auto}
+
+/* ---------- Rombongan (gelap) ---------- */
+.gelap{background:var(--gelap);color:#EFE4D5}
+.gelap .kecil{color:#B39C86}
+.gelap .kepala p{color:#CDBBA6}
+.rombongan{display:grid;grid-template-columns:1.15fr 1fr;gap:70px;align-items:start}
+.cek{margin-top:30px;display:grid;gap:11px}
+.cek li{list-style:none;display:flex;gap:12px;font-size:13.5px;color:#E3D4C1}
+.cek li::before{content:"✓";color:var(--oranye)}
+.rombongan .aksi{margin-top:34px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rombongan .aksi .it{color:#B39C86;font-size:16px}
+.panel{border:1px solid var(--gelap-garis);border-radius:4px;padding:30px;background:var(--gelap-2)}
+.panel .kecil{display:block;margin-bottom:8px}
+.panel .baris{display:grid;grid-template-columns:118px 1fr;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--gelap-garis)}
+.panel .baris:last-of-type{border-bottom:0}
+.panel .baris b{font-family:var(--serif);font-weight:300;font-size:46px;line-height:1;color:#FBF1E4}
+.panel .baris span{font-size:12.5px;color:#CDBBA6;font-family:var(--serif);font-style:italic;font-size:15px}
+.panel .catat{font-size:12px;color:#9F8A75;margin-top:14px;padding-top:14px;border-top:1px solid var(--gelap-garis)}
+
+/* ---------- FAQ ---------- */
+.faq-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:70px}
+.faq details{border-bottom:1px solid var(--garis)}
+.faq details:first-child{border-top:1px solid var(--garis)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;cursor:pointer;font-size:15px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .no{color:var(--redup);font-size:11px;margin-right:14px}
+.faq summary .plus{transition:transform .3s;color:var(--redup)}
+.faq details[open] summary .plus{transform:rotate(45deg)}
+.faq .jawab{overflow:hidden;font-size:13.5px;color:var(--tinta-2);padding:0 40px 0 30px;height:0;transition:height .35s ease}
+.faq .jawab p{padding-bottom:20px}
+
+/* ---------- Kontak ---------- */
+.kontak{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:start}
+.kontak h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4vw,50px);line-height:1.1;letter-spacing:-.02em}
+.kontak .sub{color:var(--tinta-2);font-size:14px;margin-top:18px;max-width:44ch}
+.daftar{margin-top:34px;display:grid;gap:10px;font-size:14px}
+.daftar div{display:grid;grid-template-columns:110px 1fr;gap:10px}
+.daftar dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--redup);padding-top:3px}
+.daftar a:hover{color:var(--oranye-2)}
+.form{background:var(--gelap);color:#EFE4D5;border-radius:4px;padding:30px}
+.form .tab{margin-top:14px;border-color:var(--gelap-garis)}
+.form .tab button{color:#B39C86}
+.form .tab button.aktif{background:#F3EDE3;color:var(--tinta)}
+.isian{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:24px}
+.isian label{display:block}
+.isian label.penuh{grid-column:1/-1}
+.isian small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9F8A75;margin-bottom:6px}
+.isian input,.isian textarea,.isian select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--gelap-garis);color:#FBF1E4;font:inherit;font-size:14px;padding:6px 0;outline:none;color-scheme:dark;transition:border-color .25s}
+.isian input:focus,.isian textarea:focus,.isian select:focus{border-color:var(--oranye)}
+.isian textarea{resize:vertical;min-height:56px}
+.isian select option{background:var(--gelap)}
+.form .bawah{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;padding-top:20px;border-top:1px solid var(--gelap-garis);flex-wrap:wrap}
+.form .bawah .it{color:#B39C86;font-size:15px}
+
+/* ---------- Footer ---------- */
+.kaki{background:var(--gelap);color:#CDBBA6;padding:90px 0 30px}
+.kaki .besar{font-family:var(--serif);font-weight:300;color:#FBF1E4;font-size:clamp(70px,13vw,190px);line-height:.9;letter-spacing:-.04em}
+.kaki .besar i{color:var(--oranye);font-style:normal}
+.kaki-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-top:40px;font-size:13px}
+.kaki-grid .kecil{color:#9F8A75;display:block;margin-bottom:10px}
+.kaki-grid p{max-width:40ch;color:#E3D4C1;font-size:15px}
+.kaki-grid a{display:block;padding:2px 0}
+.kaki-grid a:hover{color:#FBF1E4}
+.kaki-bawah{display:flex;justify-content:space-between;gap:16px;margin-top:70px;padding-top:20px;border-top:1px solid var(--gelap-garis);font-size:11.5px;color:#9F8A75;flex-wrap:wrap}
+.kaki-bawah a{color:#E3D4C1;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Animasi muncul ---------- */
+.muncul{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.muncul.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ---------- Bar WA (HP) ---------- */
+.wa-bar{display:none}
+
+@media (max-width:980px){
+  .nav{display:none}
+  .hero-isi,.rombongan,.faq-wrap,.kontak{grid-template-columns:1fr;gap:40px}
+  .kartu-grid{grid-template-columns:repeat(2,1fr)}
+  .langkah{grid-template-columns:repeat(2,1fr)}
+  .tamu-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .hero{padding:48px 0 30px}
+  .hero-isi{margin-top:40px}
+  .angka{grid-template-columns:repeat(2,1fr);gap:28px 0}
+  .bagian{padding:76px 0}
+  .kartu-grid{gap:14px}
+  .kartu h3{font-size:18px}
+  .tiga{grid-template-columns:1fr}
+  .tiga > div,.tiga > div + div{padding:22px 0;border-left:0;border-bottom:1px solid var(--garis)}
+  .langkah{grid-template-columns:1fr}
+  .isian{grid-template-columns:1fr}
+  .panel .baris{grid-template-columns:92px 1fr}
+  .panel .baris b{font-size:38px}
+  .kaki-grid{grid-template-columns:1fr 1fr}
+  .kaki-grid > div:first-child{grid-column:1/-1}
+  .top .btn{display:none}
+  .wa-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--gelap);color:var(--kertas);border-radius:6px;padding:13px 16px;justify-content:space-between;align-items:center;font-size:13.5px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transform:translateY(130%);transition:transform .4s}
+  .wa-bar.tampil{transform:none}
+  .wa-bar b{color:var(--oranye);font-weight:600}
+  body{padding-bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .muncul,.langkah li{opacity:1;transform:none}
+  .hero h1 .h{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Contoh desain dari <b>Creaplin</b> untuk Villa Al-Khansa Syariah · belum dipublikasikan</div>
+
+<div class="marq" aria-hidden="true"><div class="jalan" id="marq"></div></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" class="merek">al‑khansa<i>.</i></a>
+    <nav class="nav">
+      <a href="#ruang">Villa</a>
+      <a href="#kenapa">Kenapa kami</a>
+      <a href="#cara">Cara pesan</a>
+      <a href="#rombongan">Rombongan</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#kontak" class="btn btn-gelap">Reservasi</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="status">Tanggal lain masih tersedia · tanya via WhatsApp</div>
+    <h1 id="judul">Satu villa utuh di Bukittinggi, untuk keluarga yang ingin tenang.</h1>
+    <div class="hero-isi">
+      <div class="hero-foto muncul" id="heroFoto"><img src="foto/villa-depan.jpg" alt="Tampak depan Villa Al-Khansa Syariah Bukittinggi"></div>
+      <div class="hero-teks">
+        <p class="lead muncul d1">Villa syariah dua lantai dengan empat kamar tidur dan empat kamar mandi dalam, di Bypass Gulai Bancah: dekat Balai Kota dan RSUD.</p>
+        <p class="sub muncul d2">Disewa satu rumah utuh, muat hingga 15 orang dengan ekstra bed gratis. Pesan langsung ke pengelola lewat WhatsApp: tanpa aplikasi, tanpa biaya pemesanan tambahan.</p>
+        <div class="aksi muncul d3">
+          <a href="#kontak" class="btn btn-gelap">Cek tanggal <span class="panah">→</span></a>
+          <a href="#ruang" class="btn btn-garis">Lihat villa</a>
+        </div>
+        <p class="catat muncul d3">Melayani tamu sejak 2018 · bersih, nyaman &amp; syariah</p>
+      </div>
+    </div>
+    <div class="angka">
+      <div class="muncul"><b data-hitung="4">0</b><span>Kamar tidur</span></div>
+      <div class="muncul d1"><b data-hitung="4">0</b><span>Kamar mandi dalam</span></div>
+      <div class="muncul d2"><b data-hitung="15">0</b><span>Tamu maksimal</span></div>
+      <div class="muncul d3"><b data-hitung="2018" data-mulai="1990">1990</b><span>Melayani sejak</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RUANG ================= -->
+<section class="bagian" id="ruang">
+  <div class="wrap">
+    <div class="kepala muncul">
+      <span class="kecil">01 — Isi villa</span>
+      <h2>Empat kamar, satu ruang makan, satu rumah untuk keluarga.</h2>
+      <p>Semua ruang dipakai rombongan Anda sendiri. Tidak berbagi dengan tamu lain.</p>
+    </div>
+    <div class="kartu-grid">
+      <article class="kartu muncul">
+        <div class="bingkai"><img src="foto/kamar-1.jpg" alt="Kamar tidur dengan dua kasur" loading="lazy">
+          <div class="chip-kumpul"><span class="chip">Kamar tidur</span><span class="chip oren">2 kasur</span></div></div>
+        <h3>Kamar keluarga</h3>
+        <div class="meta">Kamar mandi dalam · ceiling fan</div>
+        <span class="it">Terang, lapang, sejuk tanpa AC.</span>
+      </article>
+      <article class="kartu muncul d1">
+        <div class="bingkai"><img src="foto/kamar-2.jpg" alt="Kamar tidur twin" loading="lazy">
+          <div class="chip-kumpul"><span class="chip">Kamar tidur</span><span class="chip oren">AC &amp; water heater*</span></div></div>
+        <h3>Kamar twin</h3>
+        <div class="meta">Kamar mandi dalam · lampu hangat</div>
+        <span class="it">Untuk istirahat yang benar-benar pulas.</span>
+      </article>
+      <article class="kartu muncul d2">
+        <div class="bingkai"><img src="foto/ruang-makan.jpg" alt="Ruang makan dan dapur" loading="lazy">
+          <div class="chip-kumpul"><span class="chip">Lantai bawah</span><span class="chip oren">Dapur lengkap</span></div></div>
+        <h3>Ruang makan</h3>
+        <div class="meta">Meja makan · kulkas · peralatan dapur</div>
+        <span class="it">Tempat semua orang berkumpul.</span>
+      </article>
+      <article class="kartu muncul d3">
+        <div class="bingkai"><img src="foto/villa-depan.jpg" alt="Halaman dan carport villa" loading="lazy">
+          <div class="chip-kumpul"><span class="chip">Halaman</span><span class="chip oren">Carport</span></div></div>
+        <h3>Teras &amp; carport</h3>
+        <div class="meta">Muat mobil keluarga atau minibus</div>
+        <span class="it">Datang rombongan, parkir tetap lega.</span>
+      </article>
+    </div>
+    <div class="ajak muncul">
+      <span class="it">Belum yakin villa ini pas untuk rombongan Anda? Sebutkan jumlah tamu dan tanggalnya, kami bantu cek.</span>
+      <a href="#kontak" class="btn btn-gelap">Cek tanggal <span class="panah">→</span></a>
+    </div>
+    <p class="kecil" style="margin-top:14px;text-transform:none;letter-spacing:0">*AC dan water heater tersedia di 2 kamar; kamar lain memakai ceiling fan.</p>
+  </div>
+</section>
+
+<!-- ================= KENAPA ================= -->
+<section class="bagian kenapa" id="kenapa">
+  <div class="wrap">
+    <div class="kepala muncul">
+      <span class="kecil">02 — Kenapa Al-Khansa</span>
+      <h2>Satu rumah. Bukan satu kamar.</h2>
+      <p>Villa disewakan utuh untuk satu rombongan dalam satu waktu, supaya setiap tamu mendapat perhatian penuh.</p>
+    </div>
+    <div class="tiga">
+      <div class="muncul"><span class="no">/ 01</span><h3>Privat, satu rumah utuh</h3><p>Seluruh villa untuk keluarga atau rombongan Anda. Leluasa salat berjamaah, makan bersama, dan beristirahat tanpa tamu lain.</p></div>
+      <div class="muncul d1"><span class="no">/ 02</span><h3>Bersih, nyaman &amp; syariah</h3><p>Dikelola dengan nilai syariah sejak 2018. Kamar rapi, kamar mandi di setiap kamar, suasana tenang.</p></div>
+      <div class="muncul d2"><span class="no">/ 03</span><h3>Lokasi strategis</h3><p>Di Bypass Gulai Bancah, dekat Balai Kota dan RSUD, dengan akses mudah ke objek wisata dan pusat kota Bukittinggi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARA PESAN ================= -->
+<section class="bagian" id="cara">
+  <div class="wrap">
+    <div class="kepala muncul">
+      <span class="kecil">03 — Cara pesan</span>
+      <h2>Memesan cukup empat langkah.</h2>
+      <p>Untuk keluarga kecil maupun rombongan besar, prosesnya sama singkatnya.</p>
+    </div>
+    <div class="tab muncul" data-tab="langkah">
+      <button class="aktif" data-pilih="keluarga">Keluarga</button>
+      <button data-pilih="rombongan">Rombongan</button>
+    </div>
+    <ol class="langkah" id="langkah"></ol>
+  </div>
+</section>
+
+<!-- ================= TAMU ================= -->
+<section class="bagian kenapa">
+  <div class="wrap">
+    <div class="kepala muncul">
+      <span class="kecil">04 — Yang pernah menginap</span>
+      <h2>Rombongan datang, pulang dengan cerita.</h2>
+      <p>Sebagian tamu yang pernah kami sambut di Villa Al-Khansa.</p>
+    </div>
+    <div class="tamu-grid">
+      <div class="tamu muncul"><span class="tgl">Oktober 2026</span><q>Rombongan Guru dari Kota Duri</q><span>Memilih Al-Khansa sebagai tempat istirahat selama di Bukittinggi.</span></div>
+      <div class="tamu muncul d1"><span class="tgl">Oktober 2026</span><q>Ust. Abu Harits, Lc dan rombongan</q><span>Menginap selama Tour Dakwah di Kota Bukittinggi.</span></div>
+      <div class="tamu muncul d2"><span class="tgl">2–4 Oktober 2026</span><q>Ustadz Abu Sholeh dan tim Asa Charity</q><span>Villa penuh dipesan untuk berkumpul bersama rombongan.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROMBONGAN ================= -->
+<section class="bagian gelap" id="rombongan">
+  <div class="wrap rombongan">
+    <div>
+      <div class="kepala muncul">
+        <span class="kecil">05 — Untuk rombongan</span>
+        <h2>Merencanakan rombongan? Villanya kami siapkan.</h2>
+        <p>Kajian, keluarga besar, guru, atau tour dakwah: satu villa yang muat semua orang, tanpa harus memesan banyak kamar hotel.</p>
+      </div>
+      <ul class="cek muncul d1">
+        <li>Ekstra bed gratis, hingga maksimal 15 orang</li>
+        <li>Empat kamar mandi dalam, antre lebih singkat</li>
+        <li>AC &amp; water heater di 2 kamar, ceiling fan di kamar lain</li>
+        <li>Peralatan dapur lengkap dan ruang makan luas</li>
+        <li>Tanyakan juga info sarapan dan transportasi</li>
+      </ul>
+      <div class="aksi muncul d2">
+        <a href="#kontak" class="btn btn-oranye" data-isi-rombongan>Tanya untuk rombongan <span class="panah">→</span></a>
+        <span class="it">Tanpa komitmen, cukup tanya dulu.</span>
+      </div>
+    </div>
+    <div class="panel muncul d1">
+      <span class="kecil">Satu villa, satu rombongan</span>
+      <div class="baris"><b data-hitung="15">0</b><span>tamu dalam satu rumah, termasuk ekstra bed</span></div>
+      <div class="baris"><b>Rp0</b><span>biaya tambahan untuk ekstra bed</span></div>
+      <div class="baris"><b data-hitung="4">0</b><span>kamar mandi dalam, satu di setiap kamar</span></div>
+      <p class="catat">Harga mengikuti tanggal dan jumlah tamu. Ada promo weekday, tanyakan via WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="bagian" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="kepala muncul">
+      <span class="kecil">06 — Pertanyaan</span>
+      <h2>Masih ada yang ingin ditanyakan?</h2>
+      <p>Kalau jawabannya belum ada di sini, admin kami siap membantu lewat WhatsApp.</p>
+    </div>
+    <div class="faq muncul d1" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- ================= KONTAK ================= -->
+<section class="bagian kenapa" id="kontak">
+  <div class="wrap kontak">
+    <div class="muncul">
+      <span class="kecil">07 — Reservasi</span>
+      <h2 style="margin-top:16px">Satu pesan singkat. Sisanya kami bantu.</h2>
+      <p class="sub">Isi tanggal dan jumlah tamu, lalu pesannya langsung terbuka di WhatsApp admin. Tidak perlu daftar akun.</p>
+      <dl class="daftar">
+        <div><dt>WhatsApp</dt><dd><a id="waTeks" href="#">0811 668 333</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/villa_alkhansabukittinggi" target="_blank" rel="noopener">@villa_alkhansabukittinggi</a></dd></div>
+        <div><dt>Alamat</dt><dd>Bypass Gulai Bancah, dekat Balai Kota &amp; RSUD, Bukittinggi · <a href="https://www.google.com/maps/search/?api=1&query=Villa+Al+Khansa+Syariah+Bukittinggi" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Buka peta</a></dd></div>
+      </dl>
+    </div>
+    <form class="form muncul d1" id="form">
+      <span class="kecil" style="color:#9F8A75">Tanpa akun · langsung ke WhatsApp admin</span>
+      <div class="tab" data-tab="jenis">
+        <button type="button" class="aktif" data-pilih="Keluarga">Keluarga</button>
+        <button type="button" data-pilih="Rombongan">Rombongan</button>
+      </div>
+      <div class="isian">
+        <label class="penuh"><small>Nama</small><input name="nama" placeholder="Nama Anda" autocomplete="name"></label>
+        <label><small>Check-in</small><input type="date" name="ci"></label>
+        <label><small>Check-out</small><input type="date" name="co"></label>
+        <label><small>Jumlah tamu</small><select name="tamu"></select></label>
+        <label><small>Kebutuhan</small><select name="perlu"><option>Menginap saja</option><option>Tanya sarapan</option><option>Tanya transportasi</option><option>Tanya promo weekday</option></select></label>
+        <label class="penuh"><small>Catatan</small><textarea name="catatan" placeholder="Misal: datang dari Pekanbaru, tiba sore hari"></textarea></label>
+      </div>
+      <div class="bawah">
+        <span class="it">Pesan Anda dibaca langsung oleh pengelola.</span>
+        <button type="submit" class="btn btn-oranye">Kirim via WhatsApp <span class="panah">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="kaki">
+  <div class="wrap">
+    <div class="besar">al‑khansa<i>.</i></div>
+    <div class="kaki-grid">
+      <div><span class="kecil">Villa syariah · Bukittinggi</span><p>Satu villa utuh, empat kamar, hingga 15 tamu. Stay nyaman, hati tenang.</p></div>
+      <div><span class="kecil">Jelajahi</span><a href="#ruang">Villa</a><a href="#cara">Cara pesan</a><a href="#rombongan">Rombongan</a><a href="#faq">FAQ</a></div>
+      <div><span class="kecil">Hubungi</span><a href="#" data-wa>WhatsApp</a><a href="https://instagram.com/villa_alkhansabukittinggi" target="_blank" rel="noopener">Instagram</a><a href="https://www.google.com/maps/search/?api=1&query=Villa+Al+Khansa+Syariah+Bukittinggi" target="_blank" rel="noopener">Google Maps</a></div>
+    </div>
+    <div class="kaki-bawah">
+      <span>© <span id="yr"></span> Villa Al-Khansa Syariah Bukittinggi</span>
+      <span>Contoh desain oleh <a href="https://creaplinverse.github.io" target="_blank" rel="noopener">Creaplin</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-bar" id="waBar" href="#kontak"><span>Cek tanggal menginap</span><b>WhatsApp →</b></a>
+
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  WA_NUMBER: "62811668333",
+  WA_GREETING: "Assalamualaikum Villa Al-Khansa Syariah, saya ingin reservasi villa.",
+  MARQUEE: ["Reservasi langsung via WhatsApp","Villa syariah di Bukittinggi","Dekat Balai Kota & RSUD","Hingga 15 tamu","4 kamar mandi dalam","Melayani sejak 2018","Promo weekday"],
+  LANGKAH: {
+    keluarga: [
+      ["Pilih tanggal","Tentukan tanggal check-in dan check-out keluarga Anda."],
+      ["Kirim lewat WhatsApp","Isi formulir di bawah; pesannya langsung terbuka di WhatsApp admin."],
+      ["Konfirmasi","Admin mengabarkan ketersediaan dan harga untuk tanggal tersebut."],
+      ["Datang & istirahat","Check-in, dan seluruh villa siap untuk keluarga Anda."]
+    ],
+    rombongan: [
+      ["Sebutkan jumlah orang","Villa muat hingga 15 orang dengan ekstra bed gratis."],
+      ["Atur pembagian kamar","Empat kamar tidur, masing-masing dengan kamar mandi dalam."],
+      ["Tanya sarapan & transport","Sampaikan kebutuhan rombongan sekalian di satu pesan."],
+      ["Tiba bersama","Parkir di carport, dan rombongan langsung beristirahat."]
+    ]
+  },
+  FAQ: [
+    ["Bagaimana cara memesan?","Isi formulir reservasi di halaman ini atau langsung chat WhatsApp 0811 668 333. Admin akan mengonfirmasi ketersediaan tanggal dan harganya."],
+    ["Berapa harga per malam?","Harga mengikuti tanggal dan jumlah tamu, dan ada promo untuk weekday. Tanyakan harga terbaru lewat WhatsApp."],
+    ["Berapa orang yang bisa menginap?","Hingga 15 orang, dengan ekstra bed gratis. Villa disewakan satu rumah utuh."],
+    ["Apakah ada AC dan air panas?","AC dan water heater tersedia di 2 kamar. Kamar lainnya memakai ceiling fan, dengan sirkulasi udara yang tetap sejuk."],
+    ["Bisa memasak di villa?","Bisa. Peralatan dapur lengkap dan ruang makannya luas untuk makan bersama."],
+    ["Di mana lokasinya?","Di Bypass Gulai Bancah, dekat Balai Kota dan RSUD Kota Bukittinggi, dengan akses mudah ke objek wisata dan pusat kota."]
+  ]
+};
+
+/* ================= Util ================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const waUrl = teks => "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(teks);
+$("#yr").textContent = new Date().getFullYear();
+$("#waTeks").href = waUrl(CONFIG.WA_GREETING);
+$$("[data-wa]").forEach(a => { a.href = waUrl(CONFIG.WA_GREETING); a.target = "_blank"; a.rel = "noopener"; });
+
+/* Pita berjalan */
+const isiMarq = CONFIG.MARQUEE.map(t => "<span>" + t + "</span>").join("");
+$("#marq").innerHTML = isiMarq + isiMarq;
+
+/* Judul hero: huruf menyala bertahap */
+(function(){
+  const h1 = $("#judul"), teks = h1.textContent;
+  h1.setAttribute("aria-label", teks);
+  h1.innerHTML = teks.split(" ").map(k => '<span style="white-space:nowrap">' + [...k].map(c => '<span class="h" aria-hidden="true">' + c + '</span>').join("") + '</span>').join(" ");
+  const huruf = $$("#judul .h");
+  let i = 0;
+  const jalan = () => { if (i < huruf.length) { huruf[i++].classList.add("on"); setTimeout(jalan, 28); } };
+  setTimeout(jalan, 250);
+})();
+
+/* Langkah + tab */
+function isiLangkah(jenis){
+  const ol = $("#langkah");
+  ol.classList.remove("tampil");
+  ol.innerHTML = CONFIG.LANGKAH[jenis].map((l, i) => '<li><span class="no">/ 0' + (i + 1) + '</span><h4>' + l[0] + '</h4><p>' + l[1] + '</p></li>').join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (ol.dataset.sudah) ol.classList.add("tampil"); }));
+}
+isiLangkah("keluarga");
+$$("[data-tab]").forEach(grup => grup.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  grup.querySelectorAll("button").forEach(x => x.classList.toggle("aktif", x === b));
+  if (grup.dataset.tab === "langkah") isiLangkah(b.dataset.pilih);
+}));
+$("[data-isi-rombongan]").addEventListener("click", () => {
+  const b = $('[data-tab="jenis"] [data-pilih="Rombongan"]'); b && b.click();
+});
+
+/* FAQ dengan animasi tinggi */
+$("#faq-list").innerHTML = CONFIG.FAQ.map((f, i) => '<details><summary><span><span class="no">/ 0' + (i + 1) + '</span>' + f[0] + '</span><span class="plus">+</span></summary><div class="jawab"><p>' + f[1] + '</p></div></details>').join("");
+$$("#faq-list details").forEach(d => {
+  const s = d.querySelector("summary"), j = d.querySelector(".jawab");
+  s.addEventListener("click", e => {
+    e.preventDefault();
+    if (d.open) { j.style.height = j.scrollHeight + "px"; requestAnimationFrame(() => j.style.height = "0px"); setTimeout(() => d.open = false, 350); }
+    else { d.open = true; j.style.height = "0px"; requestAnimationFrame(() => j.style.height = j.scrollHeight + "px"); }
+  });
+});
+
+/* Formulir -> WhatsApp */
+const sel = $('[name="tamu"]');
+for (let n = 1; n <= 15; n++) sel.insertAdjacentHTML("beforeend", "<option" + (n === 4 ? " selected" : "") + ">" + n + " orang</option>");
+const besok = d => { const x = new Date(); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
+$('[name="ci"]').min = besok(0); $('[name="co"]').min = besok(1);
+$('[name="ci"]').addEventListener("change", e => { const co = $('[name="co"]'); co.min = e.target.value; if (co.value && co.value <= e.target.value) co.value = ""; });
+const tgl = v => v ? new Date(v + "T00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "(belum dipilih)";
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, jenis = f.querySelector('[data-tab="jenis"] .aktif').dataset.pilih;
+  const baris = [CONFIG.WA_GREETING, "",
+    "Nama: " + (f.nama.value.trim() || "-"),
+    "Jenis tamu: " + jenis,
+    "Check-in: " + tgl(f.ci.value),
+    "Check-out: " + tgl(f.co.value),
+    "Jumlah tamu: " + f.tamu.value,
+    "Kebutuhan: " + f.perlu.value];
+  if (f.catatan.value.trim()) baris.push("Catatan: " + f.catatan.value.trim());
+  baris.push("", "Apakah villa masih tersedia? Terima kasih.");
+  window.open(waUrl(baris.join("\n")), "_blank", "noopener");
+});
+
+/* Angka berjalan */
+function hitung(el){
+  const akhir = +el.dataset.hitung, mulai = +(el.dataset.mulai || 0), t0 = performance.now(), lama = 1400;
+  const step = now => { const p = Math.min(1, (now - t0) / lama), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(mulai + (akhir - mulai) * e); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* Muncul saat scroll */
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  const el = en.target;
+  el.classList.add("in");
+  el.querySelectorAll("[data-hitung]").forEach(hitung);
+  if (el.matches("[data-hitung]")) hitung(el);
+  if (el.id === "langkah") { el.dataset.sudah = 1; el.classList.add("tampil"); }
+  io.unobserve(el);
+}), { threshold: .15, rootMargin: "0px 0px -6% 0px" });
+$$(".muncul, #langkah").forEach(el => io.observe(el));
+
+/* Header bergaris & bar WA (HP) */
+const onScroll = () => {
+  $("#top").classList.toggle("garis", scrollY > 10);
+  $("#waBar").classList.toggle("tampil", scrollY > 500 && scrollY < document.body.scrollHeight - innerHeight - 700);
+};
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>
+</body>
+</html>
